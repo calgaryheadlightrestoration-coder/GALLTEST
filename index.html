@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Local Handyman Services | Owner-Operated Home Repairs</title>
+  <meta name="description"
+    content="Reliable, owner-operated local handyman service. Drywall patching, furniture assembly, TV and shelf mounting, minor plumbing and electrical, door repairs, and general home maintenance." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Local Handyman Services | Owner-Operated Home Repairs" />
+  <meta property="og:description"
+    content="Owner-operated local handyman service. Reliable, on time, clean workmanship, and honest pricing." />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Cpath d='M14 31L32 16l18 15v18a3 3 0 01-3 3H17a3 3 0 01-3-3V31z' fill='none' stroke='%2338BDF8' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 37l12-12m-3 0h3v3' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Lexend:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-lexend {
+      font-family: 'Lexend', sans-serif;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+    }
+
+    .text-gradient {
+      background: linear-gradient(to right, #0284C7, #38BDF8, #60A5FA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulse-glow {
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(96, 165, 250, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+      }
+    }
+
+    .hover-glow:hover {
+      animation: pulse-glow 2s infinite;
+    }
+
+    .hover-lift {
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (hover: hover) {
+      .hover-lift:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 28px 55px -18px rgba(15, 23, 42, 0.14), 0 0 24px rgba(56, 189, 248, 0.18) !important;
+      }
+
+      .modern-3d:hover {
+        transform: perspective(1000px) rotateX(3deg) rotateY(3deg) scale3d(1.01, 1.01, 1.01);
+        box-shadow:
+          -8px 10px 28px rgba(15, 23, 42, 0.12),
+          0 0 20px rgba(56, 189, 248, 0.2);
+      }
+    }
+
+    .modern-3d {
+      perspective: 1000px;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes blink {
+      from,
+      to {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <canvas id="bg-canvas"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; background: #FFFFFF;"></canvas>
+  <div id="mouse-glow"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; background: radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.10), transparent 80%);">
+  </div>
+  <script>
+    window.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+    });
+
+    const canvas = document.getElementById('bg-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 1.8 + 0.5;
+          this.speedX = Math.random() * 0.4 - 0.2;
+          this.speedY = Math.random() * 0.4 - 0.2;
+          this.life = Math.random() * 0.5 + 0.5;
+        }
+        update() {
+          this.x += this.speedX; this.y += this.speedY;
+          if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+        }
+        draw() {
+          ctx.fillStyle = `rgba(96, 165, 250, ${0.14 * this.life})`;
+          ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function init() {
+        particles = [];
+        for (let i = 0; i < 65; i++) particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize(); init(); animate();
+    }
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
