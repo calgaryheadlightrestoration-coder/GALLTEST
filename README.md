@@ -3,9 +3,9 @@
 Friendly, two-page website prototype (`Home` and `About`) for a solo, owner-operated neighborhood handyman service.
 
 ## Pages & Navigation
-- `/` — Main page (Split Hero, Promise Strip, Services Grid with click-to-preselect quote, Owner Story, 3-Card Project Gallery, Neighbor Reviews, and 2-Column Contact / Quote Form)
+- `/` — Main page (Blueprint Hero, Promise Strip, Services Grid, Owner Story, Labeled Finished Work Gallery, Neighbor Reviews, and 2-Column Contact Form)
 - `/about` — Owner-operated About page
-- Header links for **Services** and **Contact** scroll smoothly to `#services` and `#quote-form` on the main page.
+- Header links for **Services** and **Contact** / **Contact Me** scroll smoothly to `#services` and `#contact` on the main page.
 
 ## Run Locally
 

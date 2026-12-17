@@ -3,10 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 
 interface NavbarProps {
-  onQuoteClick: () => void;
+  onContactClick: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
+const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -55,13 +55,12 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
     { name: 'Home', href: '/', isRoute: true },
     { name: 'Services', href: '#services', isRoute: false },
     { name: 'About', href: '/about', isRoute: true },
-    { name: 'Contact', href: '#quote-form', isRoute: false },
+    { name: 'Contact', href: '#contact', isRoute: false },
   ];
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-300 ${isScrolled || isMenuOpen ? 'bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm py-3' : 'bg-white/90 backdrop-blur-sm border-b border-sky-100/60 py-4'}`}>
       <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
-        {/* Friendly Brand Mark + Name Placeholder */}
         <Link
           to="/"
           onClick={() => { setIsMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -120,10 +119,10 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
           </a>
           <button
             type="button"
-            onClick={() => { setIsMenuOpen(false); onQuoteClick(); }}
+            onClick={() => { setIsMenuOpen(false); onContactClick(); }}
             className="bg-[#38BDF8] hover:bg-[#60A5FA] text-[#0F172A] px-4 md:px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap cursor-pointer"
           >
-            Get a Free Quote
+            Contact Me
           </button>
 
           <button
