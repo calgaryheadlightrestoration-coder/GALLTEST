@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './Navbar';
 import { useNavigate } from 'react-router-dom';
+import { CheckCircle2, Phone, Image as ImageIcon, ArrowRight } from 'lucide-react';
 import AIAssistant from './AIAssistant';
 import { ChatAction } from '../types';
 
@@ -12,7 +13,7 @@ const AboutUs: React.FC = () => {
     setTimeout(() => {
       const elem = document.getElementById('quote-form');
       if (elem) {
-        const offsetPosition = elem.getBoundingClientRect().top + window.scrollY - 96;
+        const offsetPosition = elem.getBoundingClientRect().top + window.scrollY - 84;
         window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
       }
     }, 250);
@@ -26,7 +27,7 @@ const AboutUs: React.FC = () => {
       setTimeout(() => {
         const elem = document.getElementById(action.value);
         if (elem) {
-          const offsetPosition = elem.getBoundingClientRect().top + window.scrollY - 96;
+          const offsetPosition = elem.getBoundingClientRect().top + window.scrollY - 84;
           window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
         }
       }, 250);
@@ -40,77 +41,96 @@ const AboutUs: React.FC = () => {
       <Navbar onQuoteClick={scrollToContact} />
       <AIAssistant onAction={handleAction} />
 
-      <main className="pt-36 pb-20 relative z-10">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4F8FB] border border-[#60A5FA]/40 text-[#0284C7] text-[10px] font-black uppercase tracking-[0.25em] mb-8">
+      <main className="pt-28 md:pt-36 pb-20">
+        <div className="max-w-5xl mx-auto px-5 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#E0F2FE] text-[#0284C7] text-xs font-bold mb-4">
               About Me
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black leading-tight md:leading-none uppercase mb-12 text-[#0F172A] pr-0 md:pr-4">
-              <span className="block mb-2 md:mb-0 md:inline">ONE LOCAL</span><br className="hidden md:block" />
-              <span className="text-gradient block md:inline">HANDYMAN.</span>
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#0F172A] tracking-tight leading-[1.08] mb-5">
+              One local tradesperson you can trust in your home.
             </h1>
+            <p className="text-base md:text-lg text-[#1E293B] leading-relaxed">
+              No corporate call centers, no subbed-out crews, and no guessing who is ringing your doorbell.
+            </p>
+          </div>
 
-            <div className="grid md:grid-cols-2 gap-12 items-start mb-20">
-              <div className="space-y-6 text-[#1E293B] text-base md:text-lg leading-relaxed font-medium">
-                <p>
-                  When you hire a big home-repair franchise, you never quite know who is walking through your front door—or how many markups are baked into the invoice.
-                </p>
-                <p>
-                  I run a straightforward, one-man handyman service. When you call or text, you talk directly to me. I come out to take a look, give you a clear, honest price up front, and do all the work myself—no random subcontractors, no hand-offs.
-                </p>
-                <p>
-                  Whether it&apos;s patching drywall, mounting a TV into studs, fixing a sticking door, or knocking out a full Saturday honey-do list, I show up on time, work clean, and take real pride in doing the job right the first time.
-                </p>
+          <div className="grid md:grid-cols-12 gap-10 items-start mb-16">
+            <div className="md:col-span-7 space-y-5 text-base text-[#1E293B] leading-relaxed">
+              <p>
+                Most homeowners have a handful of small repairs that keep getting pushed to &ldquo;next weekend&rdquo;—a sticking bedroom door, a couple of drywall holes, a new faucet sitting in its box, or a TV that still needs to go up on the wall.
+              </p>
+              <p>
+                I started this one-man handyman service to make getting those jobs done simple and stress-free. When you call or message, you&apos;re talking straight to me. I come out when I say I will, talk through what needs doing, give you an honest price up front, and complete every repair myself.
+              </p>
+              <p>
+                I take real pride in neat workmanship—protecting your floors, using the right anchors and hardware, and cleaning up before I pack up my tools. Doing the job right the first time is how I earn repeat calls from neighbors across town.
+              </p>
+
+              <div className="pt-4 space-y-3">
+                {[
+                  'Direct communication from estimate to final walkthrough',
+                  'Respectful of your home, pets, floors, and schedule',
+                  'Honest, straightforward pricing before work starts'
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#38BDF8] shrink-0" />
+                    <span className="text-sm md:text-base font-semibold text-[#0F172A]">{item}</span>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              {/* Clean Photo / Logo Placeholder Card */}
-              <div className="relative rounded-[40px] overflow-hidden border border-[#60A5FA]/40 shadow-xl aspect-square bg-[#F4F8FB] flex flex-col items-center justify-center p-10 text-center">
-                <div className="w-24 h-24 rounded-3xl bg-[#0F172A] border border-[#60A5FA]/40 flex items-center justify-center p-5 mb-5 shadow-md">
-                  <svg className="w-full h-full" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <path d="M12 30L32 14L52 30V50C52 51.6569 50.6569 53 49 53H15C13.3431 53 12 51.6569 12 50V30Z" stroke="#38BDF8" strokeWidth="4" strokeLinejoin="round" />
-                    <path d="M25 39L39 25M34 25H39V30" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+            <div className="md:col-span-5 bg-[#F4F8FB] rounded-3xl border border-[#60A5FA]/35 p-6 shadow-sm">
+              <div className="aspect-square rounded-2xl bg-white border border-dashed border-[#60A5FA]/50 flex flex-col items-center justify-center p-6 text-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mb-3">
+                  <ImageIcon className="w-6 h-6" />
                 </div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0284C7] mb-2">Owner Photo / Logo</p>
-                <p className="text-sm font-medium text-slate-500 max-w-xs">
-                  [Placeholder: Drop in a friendly photo of you or your truck/logo here]
-                </p>
+                <p className="font-display text-sm font-bold text-[#0F172A]">Your Photo / Logo Here</p>
+                <p className="text-xs text-slate-500 mt-1">[Client Portrait or Van Placeholder]</p>
+              </div>
+              <div className="bg-white rounded-2xl p-4 border border-sky-100 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500">Direct Phone (Placeholder)</p>
+                  <p className="font-display text-base font-bold text-[#0F172A]">(555) 012-3456</p>
+                </div>
+                <a
+                  href="tel:5550123456"
+                  aria-label="Call (555) 012-3456"
+                  className="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center hover:bg-[#38BDF8] hover:text-[#0F172A] transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
               </div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
-              {[
-                { title: 'NO SUBCONTRACTORS', desc: 'You deal directly with me from the first call to the final cleanup.' },
-                { title: 'ON TIME & CLEAN', desc: 'I respect your home—drop cloths down, neat work, and zero mess left behind.' },
-                { title: 'HONEST PRICING', desc: 'Straightforward quotes up front with zero surprise add-ons at the end.' }
-              ].map((item, idx) => (
-                <div key={idx} className="p-8 rounded-3xl bg-[#F4F8FB] border border-[#60A5FA]/30 hover:border-[#38BDF8] transition-all group shadow-sm">
-                  <h3 className="text-xl font-black uppercase tracking-tight mb-3 text-[#0F172A] group-hover:text-[#0284C7] transition-colors">{item.title}</h3>
-                  <p className="text-sm text-[#1E293B] font-medium leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
+          {/* CTA Card */}
+          <div className="bg-[#F4F8FB] border border-[#60A5FA]/40 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A] mb-2">
+                Ready to cross a few repairs off your list?
+              </h2>
+              <p className="text-sm md:text-base text-[#1E293B] max-w-xl">
+                Send over what you need done and I&apos;ll reply with an honest quote and a time I can swing by.
+              </p>
             </div>
-
-            <div className="bg-[#F4F8FB] border-2 border-[#38BDF8] rounded-[40px] p-10 md:p-16 text-center shadow-xl relative overflow-hidden">
-              <h2 className="text-3xl md:text-5xl font-black uppercase mb-6 leading-tight text-[#0F172A]">Got a list of repairs around the house?</h2>
-              <p className="text-[#1E293B] text-lg mb-10 font-medium max-w-2xl mx-auto">Send me a quick note or give me a call—I&apos;ll give you an honest quote and get it handled properly.</p>
-              <button
-                type="button"
-                onClick={scrollToContact}
-                className="inline-block bg-[#38BDF8] hover:bg-[#60A5FA] text-[#0F172A] px-12 py-5 rounded-2xl font-black text-lg uppercase tracking-tight hover:scale-105 active:scale-95 transition-all shadow-lg cursor-pointer"
-              >
-                Get a Free Quote
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={scrollToContact}
+              className="bg-[#38BDF8] hover:bg-[#60A5FA] text-[#0F172A] px-7 py-4 rounded-2xl font-bold text-sm md:text-base transition-all shadow-sm inline-flex items-center gap-2 shrink-0 cursor-pointer"
+            >
+              Get a Free Quote
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </main>
 
-      <footer className="py-12 md:py-16 bg-[#FFFFFF] border-t border-sky-100 px-6 relative overflow-hidden">
-        <div className="container mx-auto text-center relative z-10">
-          <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">© 2026 Local Handyman Services • Owner-Operated Prototype</p>
+      <footer className="py-10 bg-[#FFFFFF] border-t border-sky-100">
+        <div className="max-w-5xl mx-auto px-5 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+          <p className="font-semibold text-[#0F172A]">Neighborhood Handyman • [Business Name Placeholder]</p>
+          <p className="text-xs text-slate-500">© 2026 Owner-Operated Prototype</p>
         </div>
       </footer>
     </div>

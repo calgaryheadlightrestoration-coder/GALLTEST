@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, Phone } from 'lucide-react';
 
 interface NavbarProps {
   onQuoteClick: () => void;
@@ -12,7 +13,7 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -32,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
       setTimeout(() => {
         const target = document.getElementById(targetId);
         if (target) {
-          const offset = 96;
+          const offset = 84;
           const elementPosition = target.getBoundingClientRect().top + window.scrollY;
           window.scrollTo({
             top: elementPosition - offset,
@@ -41,7 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
         }
       }, 250);
     } else {
-      const offset = 96;
+      const offset = 84;
       const elementPosition = elem.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({
         top: elementPosition - offset,
@@ -58,129 +59,117 @@ const Navbar: React.FC<NavbarProps> = ({ onQuoteClick }) => {
   ];
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[200] pointer-events-none">
-      {/* Top Announcement Banner */}
-      <div className="bg-gradient-to-r from-[#E0F2FE] via-[#BAE6FD] to-[#E0F2FE] text-[#0F172A] py-1.5 md:py-2.5 text-center text-[8px] md:text-[11px] font-black uppercase tracking-[0.18em] md:tracking-[0.35em] shadow-sm border-b border-[#60A5FA]/30 relative overflow-hidden group pointer-events-auto">
-        <div className="absolute inset-0 bg-white/40 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out"></div>
-        <span className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 md:gap-4 px-2 md:px-4">
-          <span className="hidden min-[400px]:inline">🛠️</span>
-          <span>OWNER-OPERATED LOCAL HANDYMAN</span>
-          <span className="hidden sm:inline opacity-30">|</span>
-          <span className="hidden sm:inline text-[#1E293B] uppercase">Direct Communication • Honest Pricing • On-Time Service</span>
-          <span className="hidden min-[400px]:inline">🏠</span>
-        </span>
-      </div>
-
-      <nav className={`transition-all duration-500 pointer-events-auto ${isScrolled || isMenuOpen ? 'py-2 md:py-3 bg-white/95 backdrop-blur-2xl border-b border-sky-100 shadow-sm' : 'py-2.5 md:py-4 bg-white/85 backdrop-blur-md border-b border-sky-100/50'}`}>
-        <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-          <Link
-            to="/"
-            className="flex items-center gap-3 md:gap-4 group cursor-pointer"
-            onClick={() => { setIsMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          >
-            {/* Generic Neutral Brand Mark Placeholder */}
-            <div className="w-10 h-10 md:w-12 md:h-12 relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 bg-[#0F172A] rounded-2xl p-2 border border-[#60A5FA]/40 shadow-sm">
-              <svg className="w-full h-full" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <path d="M12 30L32 14L52 30V50C52 51.6569 50.6569 53 49 53H15C13.3431 53 12 51.6569 12 50V30Z" stroke="#38BDF8" strokeWidth="4" strokeLinejoin="round" />
-                <path d="M25 39L39 25M34 25H39V30" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xs md:text-xl font-black tracking-tight uppercase leading-none text-[#0F172A]">
-                LOCAL HANDYMAN
-              </span>
-              <span className="text-gradient text-[9px] md:text-sm font-black uppercase tracking-wider mt-0.5">
-                HOME SERVICES
-              </span>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-2 md:gap-8">
-            {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-8">
-              {navLinks.map((link) => (
-                link.isRoute ? (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => { if (link.href === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`text-[11px] font-black uppercase tracking-[0.25em] transition-colors relative group ${location.pathname === link.href ? 'text-[#0284C7]' : 'text-[#1E293B] hover:text-[#0284C7]'}`}
-                  >
-                    {link.name}
-                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#38BDF8] transition-all ${location.pathname === link.href ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-                  </Link>
-                ) : (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className="text-[11px] font-black uppercase tracking-[0.25em] text-[#1E293B] hover:text-[#0284C7] transition-colors relative group cursor-pointer"
-                  >
-                    {link.name}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#38BDF8] transition-all group-hover:w-full"></span>
-                  </a>
-                )
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => { setIsMenuOpen(false); onQuoteClick(); }}
-                className="bg-[#38BDF8] hover:bg-[#60A5FA] text-[#0F172A] px-4 md:px-7 py-2.5 md:py-3.5 rounded-full text-[9px] md:text-[11px] font-black uppercase tracking-[0.18em] md:tracking-[0.2em] transition-all shadow-lg shadow-sky-400/25 active:scale-95 whitespace-nowrap hover-glow"
-              >
-                Get a Free Quote
-              </button>
-
-              {/* Mobile Menu Toggle */}
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle Menu"
-                className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 bg-[#F4F8FB] border border-[#60A5FA]/30 rounded-full active:scale-90 transition-all"
-              >
-                <div className={`w-5 h-0.5 bg-[#0F172A] transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
-                <div className={`w-5 h-0.5 bg-[#0F172A] transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></div>
-                <div className={`w-5 h-0.5 bg-[#0F172A] transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
-              </button>
-            </div>
+    <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-300 ${isScrolled || isMenuOpen ? 'bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm py-3' : 'bg-white/90 backdrop-blur-sm border-b border-sky-100/60 py-4'}`}>
+      <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
+        {/* Friendly Brand Mark + Name Placeholder */}
+        <Link
+          to="/"
+          onClick={() => { setIsMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          className="flex items-center gap-3 group"
+        >
+          <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] border border-[#60A5FA]/40 flex items-center justify-center text-[#0284C7] group-hover:bg-[#38BDF8] group-hover:text-[#0F172A] transition-colors shrink-0">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+              <path d="M9.5 15.5l5-5M12.5 10.5h2v2" />
+            </svg>
           </div>
-        </div>
-      </nav>
+          <div className="flex flex-col">
+            <span className="font-display text-base md:text-lg font-bold tracking-tight text-[#0F172A] leading-tight">
+              Neighborhood Handyman
+            </span>
+            <span className="text-[11px] font-medium text-slate-500 leading-none">
+              Owner-operated • [Business Name Placeholder]
+            </span>
+          </div>
+        </Link>
 
-      {/* Mobile Menu Dropdown */}
-      <div className={`lg:hidden fixed inset-0 top-[76px] md:top-[96px] bg-white/98 backdrop-blur-3xl z-[190] transition-all duration-500 origin-top border-t border-sky-100 ${isMenuOpen ? 'opacity-100 scale-y-100 pointer-events-auto visible' : 'opacity-0 scale-y-95 pointer-events-none invisible'}`}>
-        <div className="container mx-auto px-6 py-10 flex flex-col gap-6">
-          {navLinks.map((link, idx) => (
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => (
             link.isRoute ? (
               <Link
                 key={link.name}
                 to={link.href}
-                onClick={() => { setIsMenuOpen(false); if (link.href === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="text-2xl font-black uppercase tracking-tighter text-[#0F172A] hover:text-[#0284C7] transition-all flex justify-between items-center group"
-                style={{ transitionDelay: `${idx * 50}ms` }}
+                onClick={() => { if (link.href === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className={`text-sm font-semibold transition-colors ${location.pathname === link.href ? 'text-[#0284C7]' : 'text-[#1E293B] hover:text-[#0284C7]'}`}
               >
-                <span>{link.name}</span>
-                <span className="w-12 h-[2px] bg-sky-100 group-hover:w-20 group-hover:bg-[#38BDF8] transition-all"></span>
+                {link.name}
               </Link>
             ) : (
-              <button
+              <a
                 key={link.name}
+                href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="text-2xl font-black uppercase tracking-tighter text-left text-[#0F172A] hover:text-[#0284C7] transition-all flex justify-between items-center group"
-                style={{ transitionDelay: `${idx * 50}ms` }}
+                className="text-sm font-semibold text-[#1E293B] hover:text-[#0284C7] transition-colors cursor-pointer"
               >
-                <span>{link.name}</span>
-                <span className="w-12 h-[2px] bg-sky-100 group-hover:w-20 group-hover:bg-[#38BDF8] transition-all"></span>
-              </button>
+                {link.name}
+              </a>
             )
           ))}
+        </nav>
 
-          <div className="mt-8 pt-8 border-t border-sky-100">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-3">Direct Call or Text (Placeholder)</p>
-            <a href="tel:5550123456" className="text-xl font-black text-[#0284C7]">(555) 012-3456</a>
-          </div>
+        {/* Right Actions */}
+        <div className="flex items-center gap-3">
+          <a
+            href="tel:5550123456"
+            className="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E293B] hover:text-[#0284C7] transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#38BDF8]" />
+            (555) 012-3456
+          </a>
+          <button
+            type="button"
+            onClick={() => { setIsMenuOpen(false); onQuoteClick(); }}
+            className="bg-[#38BDF8] hover:bg-[#60A5FA] text-[#0F172A] px-4 md:px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap cursor-pointer"
+          >
+            Get a Free Quote
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle Menu"
+            className="md:hidden w-10 h-10 rounded-xl bg-[#F4F8FB] border border-sky-200 flex items-center justify-center text-[#0F172A]"
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
-    </div>
+
+      {/* Mobile Drawer */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white border-t border-sky-100 px-5 py-6 space-y-4 shadow-lg">
+          <div className="flex flex-col gap-3">
+            {navLinks.map((link) => (
+              link.isRoute ? (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  onClick={() => { setIsMenuOpen(false); if (link.href === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="text-base font-bold text-[#0F172A] py-2 border-b border-sky-50"
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <button
+                  key={link.name}
+                  type="button"
+                  onClick={(e) => scrollToSection(e, link.href)}
+                  className="text-left text-base font-bold text-[#0F172A] py-2 border-b border-sky-50"
+                >
+                  {link.name}
+                </button>
+              )
+            ))}
+          </div>
+          <div className="pt-2 flex items-center justify-between">
+            <span className="text-xs font-medium text-slate-500">Call or text directly:</span>
+            <a href="tel:5550123456" className="text-sm font-bold text-[#0284C7]">(555) 012-3456</a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 
